@@ -1,0 +1,18 @@
+version = 1
+
+[changesets]
+tags = [
+  "Added",
+  "Changed",
+  "Deprecated",
+  "Removed",
+  "Fixed",
+  "Performance",
+  "Documentation",
+]
+
+[changelog]
+exclude_acknowledgments = ["20jasper", "Jacob Asper"]
+
+[packages]
+bump_dependents = "out-of-range"

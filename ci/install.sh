@@ -135,7 +135,8 @@ fi
 
 say_err "Installing to: $dest"
 
-url="$url/download/$tag/$crate-$tag-$target.tar.gz"
+# tags made by sampo are prefixed with the crate name, which its archives leave out
+url="$url/download/$tag/$crate-${tag#"$crate"-}-$target.tar.gz"
 
 say_err "Downloading: $url"
 td=$(mktemp -d || mktemp -d -t tmp)
