@@ -50,3 +50,4 @@ incremental = false
 overflow-checks = true
 opt-level="s"
 build-override = { opt-level = 0 }
+strip = "symbols"
