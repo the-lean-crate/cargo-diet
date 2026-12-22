@@ -52,3 +52,22 @@ run = "sampo release --dry-run"
 
 [tasks.release-plan.tools]
 "github:bruits/sampo" = { version = "0.24.1", version_prefix = "cargo-sampo-v" }
+
+[tasks.zigbuild]
+description = "Build the release binary for $TARGET, against glibc $GLIBC when it is set"
+run = [
+  'cargo zigbuild --locked --release --target "$TARGET${GLIBC:+.$GLIBC}"',
+  """
+  [ -n "${GLIBC:-}" ] || exit 0
+  highest=$(readelf --dyn-syms -W "target/$TARGET/release/cargo-diet" | grep -o 'GLIBC_[0-9.]*' | sed 's/^GLIBC_//' | sort -Vu | tail -n1)
+  echo "highest glibc symbol: $highest, floor: $GLIBC"
+  if [ "$(printf '%s\\n' "$highest" "$GLIBC" | sort -V | tail -n1)" != "$GLIBC" ]; then
+    echo "cargo-diet needs glibc $highest, above the $GLIBC floor" >&2
+    exit 1
+  fi
+  """,
+]
+
+[tasks.zigbuild.tools]
+zig = "0.17.1"
+"github:rust-cross/cargo-zigbuild" = "0.24.1"

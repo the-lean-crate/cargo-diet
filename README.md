@@ -72,7 +72,7 @@ are included already.
 
 ```bash 
 curl -LSfs https://raw.githubusercontent.com/the-lean-crate/cargo-diet/master/ci/install.sh | \
-    sh -s -- --git the-lean-crate/cargo-diet --target x86_64-unknown-linux-musl
+    sh -s -- --git the-lean-crate/cargo-diet --target x86_64-unknown-linux-gnu
 
 cargo diet --dry-run --package-size-limit 10KB
 ```
