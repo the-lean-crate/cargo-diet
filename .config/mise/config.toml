@@ -38,3 +38,17 @@ run = [{ task = "unit-tests" }, { task = "journey-tests" }]
 [tasks.tests]
 description = "Everything CI runs"
 run = [{ task = "lint" }, { task = "test" }]
+
+[tasks.changeset]
+run = "sampo add"
+
+[tasks.changeset.tools]
+"github:bruits/sampo" = { version = "0.24.1", version_prefix = "cargo-sampo-v" }
+
+[tasks.release-plan]
+description = "Print the versions pending changesets would release"
+env = { SAMPO_RELEASE_BRANCH = "main" }
+run = "sampo release --dry-run"
+
+[tasks.release-plan.tools]
+"github:bruits/sampo" = { version = "0.24.1", version_prefix = "cargo-sampo-v" }

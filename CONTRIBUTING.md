@@ -29,3 +29,17 @@ If there are questions or the need for suggestions, we are happy to help in the 
 ## Tools and tasks
 
 The tools and tasks come from [mise](https://mise.jdx.dev). Run `mise tasks` to list the tasks, and `mise run tests` for everything CI checks. Each task installs the tools it needs.
+
+## Changesets
+
+Releases use [sampo](https://github.com/bruits/sampo) changesets. Run `mise run changeset` and mark the package like so
+
+```md
+---
+cargo/cargo-diet: patch (Fixed)
+---
+
+Describe the change for the changelog
+```
+
+`mise run release-plan` prints the versions the changesets would release. Merging the release pull request that sampo opens publishes the crate.
