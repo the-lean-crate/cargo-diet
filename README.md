@@ -87,7 +87,7 @@ Also have a look at [how this is actually used][gh-action-usage] in GitHub Actio
 #### Run tests
 
 ```bash
-make journey-tests
+just journey-tests
 ```
 
 #### Learn about other targets

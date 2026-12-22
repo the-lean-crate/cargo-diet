@@ -1,6 +1,6 @@
 from guangie88/rustfmt-clippy:nightly
 
-run cargo install hyperfine watchexec
+run cargo install hyperfine watchexec just
 
 run apt-get update
 run apt-get install -y valgrind

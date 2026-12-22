@@ -12,7 +12,7 @@ To get you started on adjusting code, it's important to know that this program i
 1. The [`criner-waste-report`](https://github.com/the-lean-crate/criner/tree/master/criner-waste-report) crate
    * The actual logic to determine which include and/or excludes to provide
   
-For `1)` and `2)` the best way to validate changes in code is to run `make continuous-journey-tests`, which are defined in [this shell script](https://github.com/the-lean-crate/cargo-diet/blob/3a5f928ae1a812b346dc0480542e6747f4a433eb/tests/stateless-journey.sh#L35).
+For `1)` and `2)` the best way to validate changes in code is to run `just continuous-journey-tests`, which are defined in [this shell script](https://github.com/the-lean-crate/cargo-diet/blob/3a5f928ae1a812b346dc0480542e6747f4a433eb/tests/stateless-journey.sh#L35).
 `cargo diet` is tested on the highest possible level, only validating functionality in the way it is actually seen by the user.
 The tests are by no means complete, but cover common combinations of flags and prevent regressions or unanticipated changes in
 the most common scenarios.
