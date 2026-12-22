@@ -268,6 +268,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - Consolidate on bytesize, drop byte-unit ([`8db2b89`](https://github.com/the-lean-crate/cargo-diet/commit/8db2b894fd0793c726874b00a3b4ac2735890ed5))
 </details>
 
+## 1.5.0 — 2026-12-22
+
+### Added
+
+- [59259d4](https://github.com/the-lean-crate/cargo-diet/commit/59259d4d23643a128ed68ea094ca4ad13204ed07) Release binaries for Apple Silicon macs (`aarch64-apple-darwin`) and 64-bit arm Linux (`aarch64-unknown-linux-gnu`), and a `x86_64-unknown-linux-gnu` binary built for glibc 2.28, which `ci/install.sh` picks by default on most Linux machines
+
+### Removed
+
+- [59259d4](https://github.com/the-lean-crate/cargo-diet/commit/59259d4d23643a128ed68ea094ca4ad13204ed07) Stop releasing a binary for `arm-unknown-linux-gnueabihf`
+
 ## 1.4.1 (2026-08-30)
 
 ### Bug Fixes
