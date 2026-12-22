@@ -1,0 +1,40 @@
+min_version = "2026.11.1"
+
+[tasks.fmt]
+run = "cargo fmt --all -- --check"
+
+[tasks.clippy]
+run = "cargo clippy --all-targets --all-features -- -D warnings"
+
+[tasks.shear]
+run = "cargo shear"
+
+[tasks.shear.tools]
+"github:Boshen/cargo-shear" = "1.14.1"
+
+[tasks.diet]
+description = "Check that the package stays small"
+run = "cargo run -- diet --dry-run --package-size-limit 15KB"
+
+[tasks.lint]
+run = [{ task = "fmt" }, { task = "clippy" }, { task = "shear" }, { task = "diet" }]
+
+[tasks.unit-tests]
+run = "cargo test --all-features"
+
+[tasks.journey-tests]
+run = ["cargo build --all-features", "./tests/stateless-journey.sh target/debug/cargo-diet"]
+
+[tasks.continuous-journey-tests]
+run = "watchexec mise run journey-tests"
+
+[tasks.continuous-journey-tests.tools]
+watchexec = "2.9.1"
+
+[tasks.test]
+description = "Unit tests and journey tests"
+run = [{ task = "unit-tests" }, { task = "journey-tests" }]
+
+[tasks.tests]
+description = "Everything CI runs"
+run = [{ task = "lint" }, { task = "test" }]

@@ -1,12 +1,9 @@
 name: setup
-description: The Rust toolchain with a cache for cargo, and just
+description: The Rust toolchain with a cache for cargo, and the tools in the mise config
 
 inputs:
   components:
     description: Toolchain components to add, comma separated
-    default: ""
-  install:
-    description: Cargo tools to install, space separated
     default: ""
 
 runs:
@@ -19,11 +16,6 @@ runs:
         rustup toolchain install stable --profile minimal --no-self-update ${COMPONENTS:+--component "${COMPONENTS// /}"}
         rustup default stable
     - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
-    - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4
-      with:
-        just-version: 1.59.0
-    - if: inputs.install != ''
-      shell: bash
+    - uses: jdx/mise-action@82a612c5ab8bcda7cc5db6b7e81a8e7584c3dc6e # v5.2.3
       env:
-        TOOLS: ${{ inputs.install }}
-      run: cargo install --locked $TOOLS
+        GITHUB_TOKEN: ${{ github.token }}
