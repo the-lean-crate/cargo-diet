@@ -4,7 +4,8 @@ mod workspace;
 
 use bytesize::ByteSize;
 use criner_waste_report::{
-    CargoConfig, Fix, Patterns, Report, TarHeader, TarPackage, WastedFile, tar_path_to_utf8_str,
+    CargoConfig, Fix, MANIFEST, Patterns, Report, TarHeader, TarPackage, WastedFile,
+    tar_path_to_utf8_str,
 };
 pub use error::Error;
 use format_changeset::format_changeset;
@@ -93,42 +94,35 @@ fn edit(
     package: TarPackage,
     output: impl std::io::Write,
 ) -> Result<toml_edit::DocumentMut> {
-    let report = Report::from_package(
+    let Report {
+        total_size_in_bytes,
+        total_files,
+        wasted_files,
+        suggested_fix,
+        ..
+    } = Report::from_package(
         "crate-name does not matter",
         "crate version does not matter",
         package,
     );
-    match report {
-        Report::Version {
-            total_size_in_bytes,
-            total_files,
-            wasted_files,
-            suggested_fix,
-            ..
-        } => {
-            if let Some(fix) = suggested_fix {
-                report_savings(total_size_in_bytes, total_files, wasted_files, output).ok();
-                match fix {
-                    Fix::EnrichedExclude { exclude, .. } => set_exclude(&mut doc, exclude),
-                    Fix::NewInclude { include, .. } | Fix::ImprovedInclude { include, .. } => {
-                        set_include(&mut doc, include)
-                    }
-                    Fix::RemoveExcludeAndUseInclude { include, .. } => {
-                        remove_exclude(&mut doc);
-                        set_include(&mut doc, include);
-                    }
-                    Fix::RemoveExclude => {
-                        remove_exclude(&mut doc);
-                    }
-                };
-            } else {
-                report_lean_crate(output).ok();
+    if let Some(fix) = suggested_fix {
+        report_savings(total_size_in_bytes, total_files, wasted_files, output).ok();
+        match fix {
+            Fix::EnrichedExclude { exclude, .. } => set_exclude(&mut doc, exclude),
+            Fix::NewInclude { include, .. } | Fix::ImprovedInclude { include, .. } => {
+                set_include(&mut doc, include)
             }
-        }
-        _ => unreachable!(
-            "Reports should always start out as Versions - this should probably not be necessary here"
-        ),
-    };
+            Fix::RemoveExcludeAndUseInclude { include, .. } => {
+                remove_exclude(&mut doc);
+                set_include(&mut doc, include);
+            }
+            Fix::RemoveExclude => {
+                remove_exclude(&mut doc);
+            }
+        };
+    } else {
+        report_lean_crate(output).ok();
+    }
     Ok(doc)
 }
 
@@ -168,23 +162,12 @@ fn tar_package_from_paths(lines: Vec<u8>, package_root: &Path) -> Result<TarPack
             package_root.join(
                 paths
                     .iter()
-                    .find(|p| *p == "Cargo.toml")
+                    .find(|p| *p == MANIFEST)
                     .expect("cargo manifest"),
             ),
         )?
         .as_str(),
     );
-    let interesting_paths = {
-        let mut v = vec!["Cargo.toml".to_string()];
-        v.push(
-            cargo_manifest
-                .actual_or_expected_build_script_path()
-                .to_owned(),
-        );
-        v.push(cargo_manifest.lib_path().to_owned());
-        v.extend(cargo_manifest.bin_paths().into_iter().map(|s| s.to_owned()));
-        v
-    };
 
     let root = Path::new("r");
     for path in paths {
@@ -211,7 +194,7 @@ fn tar_package_from_paths(lines: Vec<u8>, package_root: &Path) -> Result<TarPack
                 entry_type: REGULAR_FILE,
             });
 
-            if interesting_paths.iter().any(|p| p == &path) {
+            if cargo_manifest.needs_content(&path) {
                 entries.push((
                     TarHeader {
                         path: root.join(&path).to_string_lossy().as_bytes().to_owned(),
