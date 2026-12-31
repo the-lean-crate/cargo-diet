@@ -268,6 +268,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - Consolidate on bytesize, drop byte-unit ([`8db2b89`](https://github.com/the-lean-crate/cargo-diet/commit/8db2b894fd0793c726874b00a3b4ac2735890ed5))
 </details>
 
+## 1.5.1 — 2026-12-31
+
+### Changed
+
+- [f70c83c](https://github.com/the-lean-crate/cargo-diet/commit/f70c83ccb22b56fafc012aee3507e2aa92842b4f) Update dependencies
+
 ## 1.5.0 — 2026-12-22
 
 ### Added
